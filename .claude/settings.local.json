@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pip install *)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/test_asset_agnostic_policy.py -v)",
+      "Bash(.venv/Scripts/python.exe main.py --mode encoding)",
+      "Bash(.venv/Scripts/python.exe main.py --mode rl)",
+      "Bash(ls .claude/)",
+      "Bash(Get-ChildItem -Path)",
+      "Bash(find .)",
+      "PowerShell(Get-ChildItem -Path)",
+      "Skill(pr-creation)"
+    ],
+    "deny": []
+  }
+}

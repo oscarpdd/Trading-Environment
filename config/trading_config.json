@@ -1,0 +1,47 @@
+{
+  "data": {
+    "ticker": "AAPL", 
+    "start": "2015-01-01", 
+    "end": "2026-07-02", 
+    "interval": "1d", 
+    "train_start": "2015-01-01", 
+    "train_end": "2024-06-29", 
+    "validation_start": "2024-06-30", 
+    "validation_end": "2025-06-30", 
+    "test_start": "2025-07-01", 
+    "test_end": "2026-07-01"
+  },
+  "environment": {
+    "initial_cash": 1000.0, 
+    "transaction_cost_pct": 0.001, 
+    "slippage_pct": 0.0005, 
+    "drawdown_penalty": 0.1, 
+    "variance_penalty": 0.01, 
+    "variance_window": 20
+  },
+  "model": {
+    "hidden_sizes": [256, 128],
+    "activation": "leaky_relu",
+    "dropout": 0.1,
+    "normalization": "layer_norm"
+  },
+  "training": {
+    "seed": 42, 
+    "total_timesteps": 100000, 
+    "rollout_steps": 1024,
+    "num_envs": 4,
+    "parallel_backend": "sync", 
+    "batch_size": 128, 
+    "epochs": 10, 
+    "learning_rate": 0.0003, 
+    "gamma": 0.99, 
+    "gae_lambda": 0.95, 
+    "clip_ratio": 0.2, 
+    "value_coefficient": 0.5, 
+    "entropy_coefficient": 0.01
+  },
+  "output": {
+    "model_path": "checkpoints/best_model.pt",
+    "log_dir": "runs/training"
+  }
+}
