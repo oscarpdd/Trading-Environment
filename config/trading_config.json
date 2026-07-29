@@ -42,6 +42,11 @@
   },
   "output": {
     "model_path": "checkpoints/best_model.pt",
-    "log_dir": "runs/training"
+    "log_dir": "runs/training",
+    "live_plot": {
+      "enabled": true,
+      "refresh_seconds": 0.25,
+      "output_path": "runs/training/live_training.png"
+    }
   }
 }

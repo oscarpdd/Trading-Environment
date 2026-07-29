@@ -61,3 +61,16 @@ La configuración usa cuatro entornos vectorizados con backend síncrono por defec
 ```
 
 `async` puede activarse en sistemas con permisos para crear procesos worker.
+## Graficos en tiempo real
+
+El trainer publica solo una fila agregada por update a un proceso de graficos independiente. Se muestran reward medio, perdida PPO, retorno de validacion y distribucion de acciones sin dibujar dentro del loop de los entornos.
+
+```json
+"live_plot": {
+  "enabled": true,
+  "refresh_seconds": 0.25,
+  "output_path": "runs/training/live_training.png"
+}
+```
+
+La imagen final se guarda al terminar el entrenamiento. Usa `"enabled": false` en servidores sin interfaz grafica.

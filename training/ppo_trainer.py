@@ -12,6 +12,7 @@ import torch.nn.functional as functional
 from agents.mlp_policy import MLPActorCritic
 from data.fetcher import FEATURE_COLUMNS
 from envs.trading_env import TradingEnv
+from training.live_plot import LiveTrainingPlotter
 from training.parallel_env import ParallelTradingEnvs
 from training.replay_memory import ReplayMemory, RolloutBatch
 from utils.logger import get_logger
@@ -69,6 +70,15 @@ class PPOTrainer:
             lr=float(self.training_config["learning_rate"]),
         )
         self.best_score = -float("inf")
+        plot_config = config["output"].get("live_plot", {})
+        self.live_plotter = LiveTrainingPlotter(
+            enabled=plot_config.get("enabled", False),
+            refresh_seconds=plot_config.get("refresh_seconds", 0.25),
+            output_path=plot_config.get(
+                "output_path",
+                "runs/training/live_training.png",
+            ),
+        )
 
     def train(self) -> Path:
         """Run PPO updates until the configured transition budget is reached."""
@@ -125,6 +135,19 @@ class PPOTrainer:
                         path,
                         score,
                     )
+                self.live_plotter.publish(
+                    {
+                        "steps": completed,
+                        "reward_mean": float(rollout.rewards.mean().detach().cpu()),
+                        "loss": losses["loss"],
+                        "validation_return": validation_metrics.get(
+                            "total_return", 0.0
+                        ),
+                        "actions_hold": int(action_counts[0]),
+                        "actions_buy": int(action_counts[1]),
+                        "actions_sell": int(action_counts[2]),
+                    }
+                )
         finally:
             self.parallel_envs.close()
 
